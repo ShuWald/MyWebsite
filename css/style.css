@@ -1,0 +1,137 @@
+/*
+   TABLE OF CONTENTS
+   1. HTML Reset
+   2. Main Header
+   3. Footer
+   4. Buttons (General)
+   5. Side Tab
+   6. Animations & Accessibility
+   */
+
+/*
+   1. HTML RESET
+   */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", sans-serif;
+  min-height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/*
+   2. MAIN HEADER
+   */
+.main-header {
+  position: relative;
+  z-index: 20;
+  background: linear-gradient(135deg, rgba(30, 30, 30, 0.9) 0%, rgba(20, 20, 20, 0.95) 100%);
+  border-bottom: 2px solid #FFD700;
+  padding: 40px 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.title {
+  text-align: center;
+  margin: 0;
+  font-size: 4.5em;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.title::after {
+  content: "";
+  display: block;
+  width: 100px;
+  height: 3px;
+  background: linear-gradient(to right, #FFD700, transparent);
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+/*
+3. FOOTER
+*/
+.footer {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, rgba(30, 30, 30, 0.8) 0%, rgba(20, 20, 20, 0.9) 100%);
+  border-top: 1px solid rgba(255, 215, 0, 0.2);
+  padding: 20px;
+  margin-top: 30px;
+}
+
+/*
+4. BUTTONS (General)
+*/
+button {
+  text-align: center;
+  background: linear-gradient(135deg, #FFD700 0%, #FFC700 100%);
+  border: none;
+  padding: 12px 28px;
+  height: auto;
+  border-radius: 8px;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+  background: linear-gradient(135deg, #FFC700 0%, #FFB700 100%);
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+}
+
+/*
+5. SIDE TAB
+*/
+.side-tab {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 2vw;
+  min-width: 36px;
+  height: 100vh;
+  background: linear-gradient(180deg, #1a1a1a 0%, #0f0f0f 100%);
+  border-left: 2px solid rgba(255, 215, 0, 0.2);
+  z-index: 5;
+  transition: width 220ms ease;
+}
+
+.side-tab:hover {
+  width: 12vw;
+  background: linear-gradient(180deg, #2a2a2a 0%, #1a1a1a 100%);
+  border-left-color: #FFD700;
+}
+
+/*
+6. ANIMATIONS & ACCESSIBILITY
+*/
+@media (prefers-reduced-motion: reduce) {
+  .side-tab,
+  button {
+    transition: none;
+  }
+}

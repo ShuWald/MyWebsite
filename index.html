@@ -1,18 +1,64 @@
 <!doctype html>
 <html>
+  <!--
+  TABLE OF CONTENTS
+  - Head
+    1. Page Metadata
+    2. Stylesheets
+    3. Script Reference
+  - Body
+    1. Header
+    2. Utility UI
+    3. Card Containers
+    4. Workspace Overlays
+    5. Backdrop Overlays
+    6. HTML Templates
+    7. Footer
+  -->
   <head>
-    <title>LA TV Shows | Home</title>
-    <meta name="description" content="A Catalog of Shows Set in Los Angeles" />
-    <link rel="stylesheet" href="style.css" />
+    <!-- 1. PAGE METADATA -->
+    <title>My Website</title>
+    <meta name="description" content="A personal showcase of web projects and work" />
+
+    <!-- 2. STYLESHEETS -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/cards.css" />
+    <link rel="stylesheet" href="css/workspaces.css" />
+
+    <!-- 3. SCRIPT REFERENCE -->
     <script type="text/javascript" src="scripts.js"></script>
   </head>
 
   <body>
+    <!-- 1. HEADER -->
     <header class="main-header">
-      <h1 class="title">LA TV Shows</h1>
+      <h1 class="title">My Website</h1>
     </header>
-    <div id="card-container"></div>
-    <div class="card" style="display: none">
+
+    <!-- 2. UTILITY UI -->
+    <div id="templateworkspace-trigger" class="side-tab" aria-label="Open Template Workspace"></div>
+
+    <!-- 3. CARD CONTAINERS -->
+    <div id="card-container" style="display: none"></div>
+    <div id="main-container"></div>
+
+    <!-- 4. WORKSPACE OVERLAYS -->
+    <div id="deleteworkspace-container" class="workspace workspace-overlay">
+      <button id="deleteworkspace-trigger" class="workspace-trigger" aria-label="Open Delete Workspace">Deleted Cards</button>
+    </div>
+    <div id="createworkspace-container" class="workspace workspace-overlay">
+      <button id="createworkspace-trigger" class="workspace-trigger" aria-label="Create New Card">Create New Card</button>
+    </div>
+    <div id="templateworkspace-container" class="workspace workspace-overlay">
+    </div>
+
+    <!-- 5. BACKDROP OVERLAYS -->
+    <div id="deleteworkspace-backdrop" class="workspace-backdrop"></div>
+    <div id="createworkspace-backdrop" class="workspace-backdrop"></div>
+    <div id="templateworkspace-backdrop" class="workspace-backdrop"></div>
+
+    <!-- 6. HTML TEMPLATES -->
+    <div id="card-template" class="card" style="display: none" aria-hidden="true">
       <div class="card-content">
         <h2>TV Show Title</h2>
         <img src="" alt="TV Show Poster" />
@@ -23,9 +69,15 @@
         </ul>
       </div>
     </div>
-    <div class="footer">
-      <button onclick="quoteAlert()">Get A Quote!</button>
-      <button onclick="removeLastCard()">Remove A Card!</button>
+
+    <div id="workspace-template" class="workspace" style="display:none" aria-hidden="true">
+      <section class="workspace-shell">
+        <header class="workspace-header">
+          <h2 class="workspace-title">Workspace Title</h2>
+          <p class="workspace-subtitle">Workspace Description</p>
+        </header>
+        <div class="workspace-content"></div>
+      </section>
     </div>
   </body>
 </html>
